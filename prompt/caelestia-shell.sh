@@ -15,3 +15,10 @@ _load_prompt_colours
 if [[ " ${PROMPT_COMMAND[*]} " != *" _load_prompt_colours "* ]]; then
     PROMPT_COMMAND+=(_load_prompt_colours)
 fi
+
+# Caelestia recolours the terminals that are open when the scheme changes, but a
+# new one starts with foot's default palette, so apply the current colours here.
+# tmux panes use the colours of the terminal around them and don't need this.
+if [[ $- == *i* && -t 1 && -z $TMUX && $TERM != linux ]]; then
+    cat "$HOME/.local/state/caelestia/sequences.txt" 2>/dev/null
+fi
