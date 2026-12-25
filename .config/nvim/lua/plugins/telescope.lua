@@ -1,10 +1,9 @@
-local actions = require("telescope.actions")
-
 return {
     enabled = true,
     'nvim-telescope/telescope.nvim',
     dependencies = ('nvim-lua/plenary.nvim'),
     config = function()
+        local actions = require("telescope.actions")
         require('telescope').setup {
             defaults = {
                 mappings = {
