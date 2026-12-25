@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Starts Pear Desktop with live-theme.cjs, so that it follows wallpaper changes.
+# Runs the packaged launcher with one option added to its Electron command. If
+# that isn't a script starting the system's Electron, Pear starts as usual.
+launcher=/usr/bin/pear-desktop
+[ -e "$launcher" ] || launcher=/usr/bin/youtube-music
+
+if [ "$(head -c 2 "$launcher" | tr -d '\0')" != "#!" ]; then
+    exec "$launcher" "$@"
+fi
+
+LIVE_THEME=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/live-theme.cjs
+export LIVE_THEME
+exec bash -c "$(sed -E 's/^exec (electron[0-9]*) /exec \1 -r "$LIVE_THEME" /' "$launcher")" "$launcher" "$@"

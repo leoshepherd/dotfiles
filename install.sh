@@ -322,6 +322,32 @@ JSON
     fi
 }
 
+# Start Pear Desktop through our launcher, which makes it follow the wallpaper
+# while it's running
+setup_pear_launcher() {
+    local entry=com.github.th-ch.youtube-music.desktop
+    local system=/usr/share/applications/$entry ours=~/.local/share/applications/$entry
+    local launcher=~/.local/bin/pear-desktop new
+
+    # The prebuilt AUR package brings its own Electron, which can't load it
+    if ! grep -qsE '^exec electron[0-9]* ' /usr/bin/pear-desktop; then
+        [ ! -e /usr/bin/youtube-music ] ||
+            echo "This Pear Desktop package only picks up new colours when it restarts"
+        return
+    fi
+
+    link "$SOURCE_DIR/pear/pear-desktop" "$launcher"
+    new=$(sed "s|^Exec=pear-desktop|Exec=$launcher|" "$system") || { fail "reading $system"; return; }
+    if [ ! -e "$ours" ]; then
+        mkdir -p "$(dirname "$ours")"
+        printf '%s\n' "$new" > "$ours" && echo "Added $ours"
+    elif grep -qF "Exec=$launcher" "$ours"; then
+        echo "$ours already uses our launcher, skipping"
+    else
+        fail "$ours already exists. Set its Exec to $launcher"
+    fi
+}
+
 # --- Run ---------------------------------------------------------------------
 
 echo "Beginning dotfile setup install"
@@ -346,6 +372,7 @@ setup_caelestia
 
 info "Setting up Pear Desktop"
 setup_pear
+setup_pear_launcher
 
 if [ ${#FAILED[@]} -gt 0 ]; then
     info "Finished with problems:"

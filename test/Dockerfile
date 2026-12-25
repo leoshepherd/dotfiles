@@ -12,6 +12,7 @@ WORKDIR /home/tester
 COPY --chown=tester:tester install.sh bailias.sh .tmux.conf dotfiles/
 COPY --chown=tester:tester .config dotfiles/.config
 COPY --chown=tester:tester prompt dotfiles/prompt
+COPY --chown=tester:tester pear dotfiles/pear
 
 # What install.sh makes of it
 FROM bare AS installed
