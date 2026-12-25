@@ -1,0 +1,5 @@
+[
+  { "from": "tmux.conf", "to": "~/.local/state/caelestia/theme/tmux.conf" },
+  { "from": "prompt.sh", "to": "~/.local/state/caelestia/theme/prompt.sh" },
+  { "from": "pear-desktop.css", "to": "~/.local/state/caelestia/theme/pear-desktop.css" }
+]

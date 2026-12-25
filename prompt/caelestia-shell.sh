@@ -1,12 +1,15 @@
-SCHEME_FILE="$HOME/.local/state/caelestia/scheme.json"
+# Prompt colours from the current Caelestia scheme. Caelestia rewrites the file
+# below whenever the scheme changes (template: ~/.config/caelestia/themes/prompt.sh),
+# and it is read again before every prompt, so open shells follow along.
+_load_prompt_colours() {
+    local file="$HOME/.local/state/caelestia/theme/prompt.sh"
+    [[ -r $file ]] || file="$HOME/dotfiles/prompt/pastel.sh"
+    source "$file"
+}
 
-export HOST_TEXT=$(jq -r '.colours.onPrimary' "$SCHEME_FILE")
-export USER_TEXT=$(jq -r '.colours.onSecondary' "$SCHEME_FILE")
-export DIR_TEXT=$(jq -r '.colours.onTertiary' "$SCHEME_FILE")
-export GIT_TEXT=$(jq -r '.colours.onBackground' "$SCHEME_FILE")
-export HOST_BG=$(jq -r '.colours.primary' "$SCHEME_FILE")
-export USER_BG=$(jq -r '.colours.secondary' "$SCHEME_FILE")
-export DIR_BG=$(jq -r '.colours.tertiary' "$SCHEME_FILE")
-export SEP_BG1=$(jq -r '.colours.surface2 // .colours.surfaceContainerHigh' "$SCHEME_FILE")
-export SEP_BG2=$(jq -r '.colours.surface' "$SCHEME_FILE")
-export GIT_BG=$(jq -r '.colours.background' "$SCHEME_FILE")
+_load_prompt_colours
+
+# Add it once, even if ~/.bashrc is sourced again
+if [[ " ${PROMPT_COMMAND[*]} " != *" _load_prompt_colours "* ]]; then
+    PROMPT_COMMAND+=(_load_prompt_colours)
+fi

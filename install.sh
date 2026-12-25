@@ -98,3 +98,22 @@ else
     fi
 fi
 
+echo "Searching for Caelestia..."
+if command -v caelestia >/dev/null; then
+    caelestia_themes_dir=$HOME/.config/caelestia/themes
+    mkdir -p "$caelestia_themes_dir"
+    for theme in "$SOURCE_DIR"/.config/caelestia/themes/*; do
+        link="$caelestia_themes_dir/$(basename "$theme")"
+        if [ "$(readlink -f "$link")" = "$theme" ]; then
+            echo "$link is already linked, skipping"
+        elif [ -e "$link" ] || [ -L "$link" ]; then
+            echo "$link already exists and is not our symlink! Skipping"
+        elif ln -s "$theme" "$link"; then
+            echo "Linked $link"
+        else
+            echo "Failed to create symlink $link"
+        fi
+    done
+else
+    echo "Caelestia is not installed, skipping theme symlinks"
+fi
