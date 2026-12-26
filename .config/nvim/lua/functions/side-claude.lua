@@ -44,7 +44,7 @@ function _G.open_chat_window()
         state.floating = create_chat_window {buf = state.floating.buf}
         if vim.bo[state.floating.buf].buftype ~= "terminal" then
             vim.cmd.term()
-            vim.api.nvim_feedkeys("ollama launch claude --model qwen3.5:9b-64k --yes\n", "n", false)
+            vim.api.nvim_feedkeys("ollama launch claude --model qwen3.5:9b --yes\n", "n", false)
         end
         vim.cmd.startinsert()
     else

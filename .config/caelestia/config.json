@@ -1,4 +1,7 @@
 {
+  "scheme": {
+    "smart": { "flavour": false }
+  },
   "theme": {
     "postHook": "tmux source-file ~/.local/state/caelestia/theme/tmux.conf 2>/dev/null || true"
   }
